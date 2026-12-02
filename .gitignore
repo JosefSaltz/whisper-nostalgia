@@ -1,0 +1,17 @@
+# Local renders and scratch test pages
+*.html
+*-test.*
+/renders/
+
+# Reference images (copyrighted, never commit)
+/refs*/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
