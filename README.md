@@ -9,6 +9,7 @@ A dark theme for [T3 Code](https://t3.codes), built on the Nightly **Ember Dark*
 - **Sidebar banner:** a fiery nebula with a white-hot starburst, and two WWII fighters drifting slowly across it.
 - **Chat background:** deep space, film grain, an ember haze, a teal dusk glow, and an iridescent moon rising off the bottom edge.
 - **Twinkling stars:** two star layers that fade in and out out of step, behind the messages.
+- **Reading band:** a soft darker veil behind the message column that fades out gently at the edges, so the stars don't compete with the text. It follows your chat width setting.
 - **Type:** headings in spaced serif small caps with an ember glow. These use Trajan Pro, Perpetua Titling, Cinzel or Optima if installed, otherwise Palatino.
 - **Details:** an ember-lit user bubble, a horizon light line on the composer, teal-edged code blocks, and ember scrollbars. The sidebar search fades into a smoky plate on hover.
 
