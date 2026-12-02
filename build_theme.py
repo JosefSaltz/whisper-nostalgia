@@ -335,6 +335,26 @@ css = f"""
   box-shadow: 0 -14px 40px -22px oklch(0.7 0.17 48 / 0.55), 0 18px 40px -20px rgb(0 0 0 / 0.8);
 }}
 
+/* Composer context strip (environment / access row under the composer): join it to the
+   card as one rounded unit instead of a square bar hanging off the bottom. */
+.dark [data-slot="composer-shell"][data-context-row] [data-slot="composer-host"],
+.dark [data-slot="composer-shell"][data-context-row] [data-slot="composer-host"]::before {{
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}}
+.dark [data-slot="composer-shell"][data-context-row] [data-slot="composer-host"] {{
+  box-shadow: 0 -14px 40px -22px oklch(0.7 0.17 48 / 0.55) !important;
+}}
+.dark [data-slot="composer-context-strip"] {{
+  background: linear-gradient(to bottom, oklch(0.185 0.015 40 / 0.94), oklch(0.165 0.013 40 / 0.94)) !important;
+  border: 1px solid var(--chat-composer-outline);
+  border-top: 1px solid oklch(0.32 0.03 45 / 0.45);
+  border-radius: 0 0 16px 16px;
+  margin-top: -1px;
+  padding-bottom: 6px;
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8), inset 0 1px 0 oklch(0.85 0.1 60 / 0.04);
+}}
+
 /* Code blocks: cold steel sky, teal edge */
 .dark .chat-markdown-codeblock {{
   border: 1px solid oklch(0.3 0.03 220) !important;
