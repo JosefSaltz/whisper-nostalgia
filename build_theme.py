@@ -135,6 +135,29 @@ def twinkle_tile(size, n, glints):
 twinkle_a = twinkle_tile(340, 26, 3)
 twinkle_b = twinkle_tile(430, 34, 4)
 
+# Reading band behind the message column: full strength inside the column, then an
+# eased (smoothstep) fade from BAND_INNER to BAND_OUTER rem past each column edge. Many stops along a
+# curve avoid the visible "corner" a two-stop linear ramp leaves at its ends.
+BAND_ALPHA = 0.6
+BAND_INNER = -2.0      # rem from the column edge where the fade starts (inside)
+BAND_OUTER = 10.0      # rem from the column edge where it reaches zero (outside)
+BAND_STEPS = 12
+
+
+def reading_band():
+    def stop(t, side):
+        off = BAND_INNER + (BAND_OUTER - BAND_INNER) * t
+        a = BAND_ALPHA * (1 - t * t * (3 - 2 * t))
+        sign = "-" if side < 0 else "+"          # column edge: 50% -/+ half width
+        out = sign if off >= 0 else ("+" if side < 0 else "-")   # outward = away from center
+        return (f"oklch(0.13 0.012 40 / {a:.3f}) "
+                f"calc(50% {sign} var(--chat-content-max-width) / 2 {out} {abs(off):.2f}rem)")
+    ts = [i / BAND_STEPS for i in range(BAND_STEPS + 1)]
+    left = [stop(t, -1) for t in reversed(ts)]
+    right = [stop(t, +1) for t in ts]
+    return "linear-gradient(90deg,\n    " + ",\n    ".join(left + right) + ")"
+
+
 # ---- Palette (dark) ---------------------------------------------------------
 WHITE = "oklch(0.95 0.012 75)"
 INK = "oklch(0.17 0.02 40)"
@@ -267,6 +290,12 @@ css = f"""
 @media (prefers-reduced-motion: reduce) {{
   .dark [data-workspace-area="conversation"]::before,
   .dark [data-workspace-area="conversation"]::after {{ animation: none; opacity: 0.6; }}
+}}
+
+/* Reading band: a soft darker veil behind the message column so stars don't compete
+   with text. Follows the user's chat width setting and feathers out at both edges. */
+.dark .messages-timeline-scroll {{
+  background: {reading_band()} !important;
 }}
 
 /* Title type: spaced serif small caps with an ember halo */
